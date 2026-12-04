@@ -45,6 +45,26 @@ a {
   text-decoration: none;
 }
 
+:where(a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  padding: 12px 20px;
+  color: var(--background);
+  background: var(--accent);
+  transform: translateY(-180%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 .shell {
   width: min(1180px, calc(100% - 48px));
   margin-inline: auto;
@@ -306,10 +326,6 @@ h1 span {
   text-transform: uppercase;
 }
 
-.card-index {
-  color: var(--accent);
-}
-
 .orbit {
   position: relative;
   height: 280px;
@@ -391,6 +407,11 @@ h1 span {
 
 .workflow-steps li:nth-child(even) {
   padding-left: 17px;
+}
+
+.workflow-steps li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  border-right: 0;
 }
 
 .workflow-steps span {
@@ -519,44 +540,6 @@ h1 span {
   line-height: 1.7;
 }
 
-.research-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 72px 0 0;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line);
-}
-
-.research-stats div {
-  min-height: 116px;
-  padding: 24px 28px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.research-stats div + div {
-  border-left: 1px solid var(--line);
-}
-
-.research-stats dt {
-  color: var(--accent);
-  font-size: 3rem;
-  font-weight: 520;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-}
-
-.research-stats dd {
-  margin: 0;
-  color: #7f828a;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .interview-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -566,7 +549,7 @@ h1 span {
 }
 
 .interview-card {
-  min-height: 310px;
+  min-height: 260px;
   padding: 26px;
   display: flex;
   flex-direction: column;
@@ -582,44 +565,16 @@ h1 span {
   transform: translateY(-3px);
 }
 
-.interview-card:nth-child(-n + 4) {
+.research .interview-card {
   box-shadow: inset 0 2px var(--accent);
 }
 
-.interview-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.interview-meta span {
-  color: #5f6269;
-}
-
-.interview-meta p {
-  margin-bottom: 0;
-  color: var(--accent);
-}
-
 .interview-context {
-  margin: 42px 0 8px;
+  margin: 0 0 32px;
   font-size: 1.25rem;
+  font-weight: 520;
   line-height: 1.25;
   letter-spacing: -0.025em;
-}
-
-.interview-channel {
-  margin-bottom: 30px;
-  color: #6f727a;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.68rem;
-  line-height: 1.5;
-  text-transform: uppercase;
 }
 
 .interview-insight {
@@ -629,6 +584,33 @@ h1 span {
   color: #b9bbc1;
   font-size: 0.9rem;
   line-height: 1.55;
+}
+
+.markets {
+  padding-bottom: 64px;
+}
+
+.markets .section-label {
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+.market-card {
+  min-height: 150px;
+}
+
+.market-card h3 {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 520;
+  letter-spacing: -0.025em;
+}
+
+.market-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .empathy {
@@ -668,15 +650,7 @@ h1 span {
   min-height: 170px;
   padding: 30px;
   display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 20px;
   border-bottom: 1px solid var(--line);
-}
-
-.persona-card header > span {
-  color: var(--accent);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.72rem;
 }
 
 .persona-card h3 {
@@ -912,6 +886,28 @@ h1 span {
   text-transform: uppercase;
 }
 
+.business-section {
+  margin-top: 92px;
+}
+
+.business-list li {
+  grid-template-columns: 28px 1fr;
+  padding-block: 20px;
+}
+
+.business-list li > span:first-child {
+  color: var(--accent);
+}
+
+.business-list p {
+  line-height: 1.6;
+}
+
+.ai-heading .business-status {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
 .closing {
   position: relative;
   overflow: hidden;
@@ -961,6 +957,12 @@ h1 span {
   line-height: 1.6;
 }
 
+.closing > p.community-status {
+  margin-bottom: 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
 .footer {
   min-height: 150px;
   display: grid;
@@ -980,8 +982,21 @@ h1 span {
 }
 
 @media (max-width: 900px) {
+  .nav {
+    height: auto;
+    min-height: 88px;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-block: 20px;
+  }
+
   .nav-links {
-    display: none;
+    order: 3;
+    flex-basis: 100%;
+    gap: 24px;
+    overflow-x: auto;
+    padding: 4px 2px;
+    white-space: nowrap;
   }
 
   .hero {
@@ -1060,7 +1075,7 @@ h1 span {
   }
 
   .nav {
-    height: 74px;
+    min-height: 74px;
   }
 
   .nav-status {
@@ -1112,28 +1127,16 @@ h1 span {
     font-size: 2.8rem;
   }
 
-  .research-stats {
-    margin-top: 52px;
-  }
-
-  .research-stats div {
-    min-height: 92px;
-    padding: 18px 12px;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-  }
-
-  .research-stats dt {
-    font-size: 2.25rem;
-  }
-
   .interview-grid {
     grid-template-columns: 1fr;
   }
 
   .interview-card {
-    min-height: 280px;
+    min-height: auto;
+  }
+
+  .interview-insight {
+    margin-top: 0;
   }
 
   .persona-grid {
@@ -1201,7 +1204,8 @@ h1 span {
   }
 
   .planned {
-    display: none;
+    grid-column: 2;
+    justify-self: start;
   }
 
   .closing {

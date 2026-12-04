@@ -4,15 +4,13 @@ export const localizedLocales = ["es", "pt", "ja"] as const;
 export type Locale = (typeof locales)[number];
 export type LocalizedLocale = (typeof localizedLocales)[number];
 
+type ContentCard = { title: string; text: string };
+
 export type Translation = {
   languageLabel: string;
-  nav: {
-    creators: string;
-    clients: string;
-    research: string;
-    value: string;
-    status: string;
-  };
+  a11y: { navigation: string; home: string; backToTop: string; skipToContent: string };
+  seo: { title: string; description: string; keywords: string[] };
+  nav: { creators: string; clients: string; research: string; value: string; status: string };
   hero: {
     eyebrow: string;
     beforeHighlight: string;
@@ -22,48 +20,17 @@ export type Translation = {
     cta: string;
     whyLink: string;
   };
-  workflow: {
-    label: string;
-    steps: string[];
-  };
-  creators: {
-    label: string;
-    heading: string;
-    benefits: string[];
-  };
-  clients: {
-    label: string;
-    heading: string;
-    benefits: string[];
-  };
-  why: {
-    label: string;
-    problem: string;
-    proposal: string;
-  };
-  research: {
-    label: string;
-    heading: string;
-    description: string;
-    totalLabel: string;
-    makersLabel: string;
-    buyersLabel: string;
-    interviews: {
-      role: string;
-      context: string;
-      channel: string;
-      insight: string;
-    }[];
-  };
+  workflow: { label: string; steps: string[] };
+  markets: { label: string; categories: ContentCard[] };
+  creators: { label: string; heading: string; benefits: string[] };
+  clients: { label: string; heading: string; benefits: string[] };
+  why: { label: string; problem: string; proposal: string };
+  research: { label: string; heading: string; description: string; findings: ContentCard[] };
   empathy: {
     label: string;
     heading: string;
     description: string;
-    personas: {
-      name: string;
-      summary: string;
-      items: { label: string; text: string }[];
-    }[];
+    personas: { name: string; summary: string; items: { label: string; text: string }[] }[];
   };
   value: {
     label: string;
@@ -73,6 +40,7 @@ export type Translation = {
     promiseLabel: string;
     promise: string;
   };
+  business: { label: string; heading: string; description: string; terms: string[]; status: string };
   ai: {
     label: string;
     headingFirst: string;
@@ -81,107 +49,103 @@ export type Translation = {
     features: string[];
     planned: string;
   };
-  closing: {
-    eyebrow: string;
-    heading: string;
-    description: string;
-  };
+  closing: { eyebrow: string; heading: string; description: string; launch: string; status: string };
   footerStatus: string;
 };
 
 export const translations: Record<Locale, Translation> = {
   en: {
     languageLabel: "Choose language",
+    a11y: {
+      navigation: "Main navigation",
+      home: "Furrify home",
+      backToTop: "Back to top",
+      skipToContent: "Skip to content",
+    },
+    seo: {
+      title: "Furrify | Independent creators and creative commissions",
+      description: "A marketplace in development for furry, cosplay and digital art commissions. Furrify aims to bring discovery, agreements, payments and progress into one place.",
+      keywords: ["creative marketplace", "fursuits", "cosplay", "digital art", "creative commissions", "independent creators"],
+    },
     nav: {
       creators: "Creators",
       clients: "Clients",
-      research: "Research",
+      research: "Insights",
       value: "Value",
-      status: "MVP in development",
+      status: "In development",
     },
     hero: {
-      eyebrow: "Founded 2026 · Early-stage startup · MVP in development",
-      beforeHighlight: "The marketplace built for ",
-      highlight: "furry creators",
+      eyebrow: "Early-stage startup · In active development",
+      beforeHighlight: "The marketplace for ",
+      highlight: "independent creators",
       afterHighlight: " and their clients.",
-      description:
-        "Discover artists and fursuit makers, organize commissions, and keep communication, project details and progress in one place.",
-      cta: "Coming soon",
+      description: "Discover artists, fursuit makers and cosplay creators. Organize commissions, agree on terms, and keep communication, payments and progress in one place.",
+      cta: "Meet the community",
       whyLink: "Why Furrify",
     },
     workflow: {
-      label: "Planned workflow",
-      steps: ["Discover", "Brief", "Collaborate", "Complete"],
+      label: "Planned commission workflow",
+      steps: ["Discover", "Define", "Get a quote", "Agree", "Pay", "Track progress", "Complete"],
+    },
+    markets: {
+      label: "Creative commissions",
+      categories: [
+        { title: "Furry", text: "Fursuits, partial suits and custom accessories." },
+        { title: "Cosplay", text: "Costumes, props and custom pieces." },
+        { title: "Digital art", text: "Illustrations, character designs and reference sheets." },
+      ],
     },
     creators: {
       label: "For creators",
-      heading: "Make your work easier to discover—and commissions easier to run.",
-      benefits: [
-        "Showcase your work",
-        "Manage commission requests",
-        "Keep project details organized",
-        "Build trust with clients",
-      ],
+      heading: "Helping your work get discovered and your commissions run smoothly.",
+      benefits: ["Showcase your work", "Manage commission requests", "Keep project details organized", "Build trust with clients"],
     },
     clients: {
       label: "For clients",
-      heading: "Find the right creator and stay close to every step of the work.",
-      benefits: [
-        "Discover creators",
-        "Compare portfolios",
-        "Structure commission requests",
-        "Follow project progress",
-      ],
+      heading: "A clearer way to find the right creator and follow every stage of the work.",
+      benefits: ["Discover creators", "Compare portfolios", "Structure commission requests", "Follow project progress"],
     },
     why: {
       label: "Why Furrify",
-      problem:
-        "Commission workflows today are fragmented across social media, messaging apps and payment platforms.",
-      proposal:
-        "Furrify is being built to bring discovery, portfolios, requests, communication, project tracking, payments and history together.",
+      problem: "Commission workflows today are fragmented across social media, messaging apps and payment platforms.",
+      proposal: "Furrify is being built to bring discovery, portfolios, requests, communication, progress, payments and project history together.",
     },
     research: {
-      label: "User research",
-      heading: "Eight conversations. One fragmented process.",
-      description:
-        "We spoke with makers and experienced buyers to understand how commissions are discovered, agreed, paid for and delivered.",
-      totalLabel: "interviews",
-      makersLabel: "makers",
-      buyersLabel: "buyers",
-      interviews: [
-        { role: "Maker 01", context: "2 years making fursuits", channel: "Facebook · Instagram · X", insight: "Needs a single, simple catalog for work, materials, policies and examples." },
-        { role: "Maker 02", context: "8–9 years of experience", channel: "Facebook · conventions · referrals", insight: "Late payments affect daily operations and access to professional equipment." },
-        { role: "Maker 03", context: "Active since 2013", channel: "Facebook · Instagram · X", insight: "International work makes communication, logistics and payment records essential." },
-        { role: "Maker 04", context: "12 years making fursuits", channel: "Word of mouth · Instagram · Facebook", insight: "AI-generated references are often inconsistent; managing several suits, extra costs and payment options requires clarity." },
-        { role: "Buyer 01", context: "Mostly commissions art", channel: "X · Discord · Facebook", insight: "Wants delivery estimates, revision rules, payment options and queue position before paying." },
-        { role: "Buyer 02", context: "Furhead, apparel and collectibles", channel: "Groups · Telegram · referrals", insight: "Looks for verified reviews, clear packages and terms that prevent surprise costs." },
-        { role: "Buyer 03", context: "Commissions art", channel: "Facebook", insight: "Values direct contact, steady communication and clarity around correction fees." },
-        { role: "Buyer 04", context: "Digital art, YCHs and custom figures", channel: "Facebook · Instagram", insight: "Prefers split payments after bad experiences and wants visible work-in-progress updates." },
+      label: "Insights from interviews",
+      heading: "What we have learned through interviews.",
+      description: "These qualitative findings guide the platform's development. They highlight challenges in discovering, agreeing on and managing creative commissions.",
+      findings: [
+        { title: "Scattered information and portfolios", text: "Work samples, availability and commission details are spread across social networks and conversations, making comparison difficult." },
+        { title: "Unclear prices, materials and terms", text: "Scope, materials, revisions and additional costs need to be clarified before work begins." },
+        { title: "Communication and progress gaps", text: "Scattered messages and limited progress updates make it difficult to follow decisions and delivery estimates." },
+        { title: "Late payments and uncertainty", text: "Late payments disrupt creators' planning. Unclear payment stages also create uncertainty for clients." },
+        { title: "The need to build trust", text: "Work samples, reputation and clear agreements help people decide whom to work with and what to expect." },
+        { title: "Administrative workload", text: "Answering questions, organizing requests and coordinating payments and updates take time away from creative work." },
       ],
     },
     empathy: {
-      label: "Empathy map",
+      label: "Understanding both sides",
       heading: "Two sides of the same commission.",
-      description: "The interviews reveal different pressures, but a shared need for clarity and trust.",
+      description: "A shared view of creators' and clients' priorities, pressures and needs, informed by the interviews.",
       personas: [
         {
-          name: "Maker or established studio",
-          summary: "Wants to protect their time, income and client trust while producing quality work.",
+          name: "Creators",
+          summary: "Protecting time, income and client trust while delivering quality work.",
           items: [
-            { label: "Thinks & feels", text: "Income is variable; late payments and misunderstandings put the business at risk." },
-            { label: "Sees & hears", text: "Social networks, referrals, international clients and inconsistent AI-generated references." },
-            { label: "Says & does", text: "Publishes across several channels, explains the process and resolves logistics manually." },
-            { label: "Needs", text: "A clear catalog, production planning, payment options and a lasting conversation history." },
+            { label: "Priorities & pressures", text: "Variable income, late payments and misunderstandings make planning difficult." },
+            { label: "Working context", text: "Discovery through social media and referrals, with information and requests spread across channels." },
+            { label: "Current practices", text: "Sharing portfolios, explaining terms and coordinating each commission manually." },
+            { label: "Business needs", text: "A clear portfolio, production planning, payment stages and a lasting conversation history." },
           ],
         },
         {
-          name: "Experienced buyer",
-          summary: "Wants the right style and a fair price without losing visibility or peace of mind.",
+          name: "Clients",
+          summary: "Finding the right style and a fair price, with clarity from the first contact to completion.",
           items: [
-            { label: "Thinks & feels", text: "Communication can cause anxiety; silence and delays quickly erode trust." },
-            { label: "Sees & hears", text: "Scattered portfolios, offers, waitlists, recommendations and stories of bad experiences." },
-            { label: "Says & does", text: "Compares style, price and reputation, sends references and asks about revisions." },
-            { label: "Needs", text: "Clear prices and terms, verified reviews, delivery estimates and visible progress." },
+            { label: "Priorities & concerns", text: "Silence, delays and unclear costs make it harder to feel confident about a commission." },
+            { label: "Decision context", text: "Scattered portfolios, waitlists and recommendations make comparison a manual task." },
+            { label: "Current practices", text: "Comparing style, price and reputation, sending references and asking about revisions." },
+            { label: "What builds confidence", text: "Clear prices and terms, delivery estimates, relevant work samples and visible progress." },
           ],
         },
       ],
@@ -189,412 +153,454 @@ export const translations: Record<Locale, Translation> = {
     value: {
       label: "Value proposition",
       heading: "From scattered messages to a commission everyone can follow.",
-      description: "Furrify brings the information, agreement and progress of a commission into one shared workspace—without taking the creator out of the work.",
+      description: "We aim to centralize the full commission cycle. Furrify provides technology to support commissions; it does not make products or replace creators.",
       pillars: [
-        { number: "01", title: "Discover with confidence", text: "Compare portfolios, styles, prices, availability and verified reputation in one place." },
-        { number: "02", title: "Agree before paying", text: "Validate references and make scope, materials, revisions, delivery estimates, terms and payment stages explicit." },
-        { number: "03", title: "Follow without friction", text: "Keep messages, references, work-in-progress updates, payments and decisions attached to the project." },
+        { number: "01", title: "Discover with confidence", text: "We plan to bring portfolios, styles, availability and commission information together to make choosing a creator easier." },
+        { number: "02", title: "Define, quote and agree", text: "The goal is to clarify scope, materials, revisions, estimates, terms and payment stages before work begins." },
+        { number: "03", title: "Pay, track and complete", text: "We aim to keep messages, references, progress, payments and decisions attached to each commission through completion." },
       ],
-      promiseLabel: "Core promise",
-      promise: "More certainty for buyers. More control for creators. Better commissions for both.",
+      promiseLabel: "Our goal",
+      promise: "More clarity for clients. More control for creators. Better commissions for both.",
+    },
+    business: {
+      label: "Proposed business model",
+      heading: "Clear terms. Creators in control.",
+      description: "We are validating a transaction-based model to support the platform and the people who create.",
+      terms: [
+        "Free browsing and discovery for buyers.",
+        "A proposed initial commission of 5% on transactions made through the platform.",
+        "Creators retain control over their prices, terms and work.",
+        "Payment processing through external payment providers.",
+      ],
+      status: "Model under validation. Transactions and fees are not yet enabled.",
     },
     ai: {
-      label: "AI-assisted workflows",
+      label: "Planned AI-assisted workflows",
       headingFirst: "Less admin.",
       headingSecond: "More creating.",
-      description:
-        "We are exploring responsible, practical ways for AI to support the commission process—not replace the people behind the work.",
-      features: [
-        "Structuring commission requirements",
-        "Summarizing project conversations",
-        "Creator onboarding",
-        "Customer support",
-        "Workflow automation",
-      ],
+      description: "We are exploring AI assistance to reduce administrative work: organizing requirements, summarizing conversations and helping with routine tasks. Its purpose is not to generate illustrations, replace artists or appropriate their work.",
+      features: ["Structuring commission requirements", "Summarizing project conversations", "Guidance for creators joining the platform", "Customer support assistance", "Administrative workflow automation"],
       planned: "Planned",
     },
     closing: {
-      eyebrow: "A better home for creative work",
-      heading: "Furrify is taking shape.",
-      description:
-        "We are currently validating the idea and developing the first version of the platform.",
+      eyebrow: "Our first creative community",
+      heading: "Let's build the future of creative commissions.",
+      description: "We are bringing together our first community of artists, makers and cosplay creators interested in helping shape Furrify from the start.",
+      launch: "Furrify is in active development. We are planning promotional activities in digital communities and at events during 2027.",
+      status: "We will share how to participate soon.",
     },
-    footerStatus: "Early development",
+    footerStatus: "In active development",
   },
   es: {
     languageLabel: "Elegir idioma",
+    a11y: {
+      navigation: "Navegación principal",
+      home: "Inicio de Furrify",
+      backToTop: "Volver al inicio",
+      skipToContent: "Saltar al contenido",
+    },
+    seo: {
+      title: "Furrify | Creadores independientes y encargos creativos",
+      description: "Marketplace en desarrollo para encargos furry, cosplay y arte digital. Furrify busca reunir descubrimiento, acuerdos, pagos y seguimiento en un solo lugar.",
+      keywords: ["marketplace creativo", "fursuits", "cosplay", "arte digital", "encargos creativos", "creadores independientes"],
+    },
     nav: {
       creators: "Creadores",
       clients: "Clientes",
-      research: "Entrevistas",
+      research: "Hallazgos",
       value: "Propuesta",
-      status: "MVP en desarrollo",
+      status: "En desarrollo",
     },
     hero: {
-      eyebrow: "Fundada en 2026 · Startup en etapa inicial · MVP en desarrollo",
-      beforeHighlight: "El marketplace creado para ",
-      highlight: "creadores furry",
+      eyebrow: "Startup en etapa inicial · En desarrollo activo",
+      beforeHighlight: "El marketplace para ",
+      highlight: "creadores independientes",
       afterHighlight: " y sus clientes.",
-      description:
-        "Descubre artistas y creadores de fursuits, organiza comisiones y mantén la comunicación, los detalles y el progreso en un solo lugar.",
-      cta: "Próximamente",
+      description: "Descubre artistas, fabricantes de fursuits y creadores de cosplay. Organiza encargos, acuerda condiciones y mantén la comunicación, los pagos y el progreso en un solo lugar.",
+      cta: "Conoce la comunidad",
       whyLink: "Por qué Furrify",
     },
     workflow: {
-      label: "Flujo previsto",
-      steps: ["Descubrir", "Definir", "Colaborar", "Completar"],
+      label: "Ciclo de contratación previsto",
+      steps: ["Descubrir", "Definir", "Cotizar", "Acordar", "Pagar", "Dar seguimiento", "Completar"],
+    },
+    markets: {
+      label: "Creación por encargo",
+      categories: [
+        { title: "Furry", text: "Fursuits, parciales y accesorios personalizados." },
+        { title: "Cosplay", text: "Vestuario, utilería y piezas personalizadas." },
+        { title: "Arte digital", text: "Ilustraciones, diseños de personajes y referencias." },
+      ],
     },
     creators: {
       label: "Para creadores",
-      heading: "Haz que tu trabajo sea más fácil de descubrir y tus comisiones, más fáciles de gestionar.",
-      benefits: [
-        "Muestra tu trabajo",
-        "Gestiona solicitudes de comisión",
-        "Mantén organizados los detalles",
-        "Genera confianza con tus clientes",
-      ],
+      heading: "Buscamos que tu trabajo sea más fácil de descubrir y tus encargos, más fáciles de gestionar.",
+      benefits: ["Muestra tu trabajo", "Gestiona solicitudes de encargo", "Mantén organizados los detalles", "Genera confianza con tus clientes"],
     },
     clients: {
       label: "Para clientes",
-      heading: "Encuentra al creador ideal y sigue de cerca cada etapa del trabajo.",
-      benefits: [
-        "Descubre creadores",
-        "Compara portafolios",
-        "Estructura solicitudes de comisión",
-        "Sigue el progreso del proyecto",
-      ],
+      heading: "Una forma más clara de encontrar al creador ideal y seguir cada etapa del trabajo.",
+      benefits: ["Descubre creadores", "Compara portafolios", "Estructura solicitudes de encargo", "Sigue el progreso del proyecto"],
     },
     why: {
       label: "Por qué Furrify",
-      problem:
-        "Hoy, el proceso de una comisión está fragmentado entre redes sociales, aplicaciones de mensajería y plataformas de pago.",
-      proposal:
-        "Furrify se está creando para reunir descubrimiento, portafolios, solicitudes, comunicación, seguimiento, pagos e historial.",
+      problem: "Hoy, el proceso de un encargo está fragmentado entre redes sociales, aplicaciones de mensajería y plataformas de pago.",
+      proposal: "Furrify se está creando para reunir descubrimiento, portafolios, solicitudes, comunicación, seguimiento, pagos e historial.",
     },
     research: {
-      label: "Investigación con usuarios",
-      heading: "Ocho conversaciones. Un proceso fragmentado.",
-      description:
-        "Hablamos con makers y compradores con experiencia para entender cómo descubren, acuerdan, pagan y dan seguimiento a una comisión.",
-      totalLabel: "entrevistas",
-      makersLabel: "makers",
-      buyersLabel: "compradores",
-      interviews: [
-        { role: "Maker 01", context: "2 años haciendo fursuits", channel: "Facebook · Instagram · X", insight: "Necesita un catálogo único y simple con trabajos, materiales, reglas y ejemplos." },
-        { role: "Maker 02", context: "8–9 años de experiencia", channel: "Facebook · convenciones · recomendaciones", insight: "Los pagos tardíos afectan la operación diaria y el acceso a equipo profesional." },
-        { role: "Maker 03", context: "En actividad desde 2013", channel: "Facebook · Instagram · X", insight: "El trabajo internacional vuelve esenciales la comunicación, la logística y el historial de pagos." },
-        { role: "Maker 04", context: "12 años haciendo fursuits", channel: "Voz a voz · Instagram · Facebook", insight: "Las referencias generadas con IA suelen ser inconsistentes; coordinar varios trajes, costos extra y pagos exige claridad." },
-        { role: "Comprador 01", context: "Compra principalmente arte", channel: "X · Discord · Facebook", insight: "Quiere conocer tiempos, revisiones, forma de pago y posición en la fila antes de pagar." },
-        { role: "Comprador 02", context: "Furhead, ropa y coleccionables", channel: "Grupos · Telegram · recomendaciones", insight: "Busca reseñas verificadas, paquetes claros y condiciones que eviten costos sorpresa." },
-        { role: "Comprador 03", context: "Compra arte por comisión", channel: "Facebook", insight: "Valora el contacto directo, la comunicación constante y saber cuánto cuestan las correcciones." },
-        { role: "Comprador 04", context: "Arte digital, YCH y figuras custom", channel: "Facebook · Instagram", insight: "Prefiere pagos parciales tras malas experiencias y quiere avances visibles del trabajo." },
+      label: "Hallazgos de las entrevistas",
+      heading: "Lo que hemos descubierto a través de las entrevistas.",
+      description: "Estos hallazgos cualitativos orientan el desarrollo de la plataforma. Reflejan dificultades al descubrir, acordar y gestionar encargos creativos.",
+      findings: [
+        { title: "Información y portafolios dispersos", text: "Los trabajos, la disponibilidad y los detalles de contratación se reparten entre redes sociales y conversaciones, lo que dificulta comparar opciones." },
+        { title: "Dificultad para definir precios, materiales y condiciones", text: "El alcance, los materiales, las revisiones y los costos adicionales necesitan aclararse antes de iniciar el trabajo." },
+        { title: "Problemas de comunicación y seguimiento", text: "Los mensajes dispersos y la falta de avances visibles dificultan seguir las decisiones y los tiempos estimados de entrega." },
+        { title: "Pagos tardíos e incertidumbre", text: "Los retrasos en los pagos afectan la planeación de los creadores. La falta de claridad en las etapas de pago también genera incertidumbre para los clientes." },
+        { title: "Necesidad de generar confianza", text: "Las muestras de trabajo, la reputación y los acuerdos claros ayudan a decidir con quién trabajar y qué esperar del encargo." },
+        { title: "Carga administrativa para los creadores", text: "Responder consultas, organizar solicitudes y coordinar pagos y avances resta tiempo al trabajo creativo." },
       ],
     },
     empathy: {
-      label: "Mapa de empatía",
-      heading: "Dos lados de una misma comisión.",
-      description: "Las entrevistas revelan presiones distintas, pero una necesidad compartida: claridad y confianza.",
+      label: "Comprender a ambas partes",
+      heading: "Dos lados de un mismo encargo.",
+      description: "Una visión compartida de las prioridades, presiones y necesidades de creadores y clientes, basada en las entrevistas.",
       personas: [
         {
-          name: "Maker o taller con trayectoria",
-          summary: "Busca proteger su tiempo, sus ingresos y la confianza del cliente mientras entrega trabajo de calidad.",
+          name: "Creadores",
+          summary: "Proteger su tiempo, sus ingresos y la confianza del cliente mientras entregan trabajo de calidad.",
           items: [
-            { label: "Piensa y siente", text: "Los ingresos son variables; los pagos tardíos y malos entendidos ponen en riesgo el negocio." },
-            { label: "Ve y oye", text: "Redes sociales, recomendaciones, clientes internacionales y referencias de IA inconsistentes." },
-            { label: "Dice y hace", text: "Publica en varios canales, explica su proceso y resuelve la logística de forma manual." },
-            { label: "Necesita", text: "Catálogo claro, planeación de producción, opciones de pago e historial de conversación." },
+            { label: "Prioridades y presiones", text: "Los ingresos variables, los pagos tardíos y los malentendidos dificultan la planeación." },
+            { label: "Contexto de trabajo", text: "El descubrimiento ocurre en redes y recomendaciones, con información y solicitudes repartidas entre canales." },
+            { label: "Gestión actual", text: "Comparten portafolios, explican condiciones y coordinan cada encargo de forma manual." },
+            { label: "Necesidades del negocio", text: "Portafolio claro, planeación de producción, etapas de pago e historial de conversación." },
           ],
         },
         {
-          name: "Comprador con experiencia",
-          summary: "Busca el estilo correcto y un precio justo sin perder visibilidad ni tranquilidad.",
+          name: "Clientes",
+          summary: "Encontrar el estilo adecuado y un precio justo, con claridad desde el primer contacto hasta la entrega.",
           items: [
-            { label: "Piensa y siente", text: "Comunicarse puede causar ansiedad; el silencio y los retrasos desgastan la confianza." },
-            { label: "Ve y oye", text: "Portafolios dispersos, ofertas, listas de espera, recomendaciones y relatos de malas experiencias." },
-            { label: "Dice y hace", text: "Compara estilo, precio y reputación, entrega referencias y pregunta por revisiones." },
-            { label: "Necesita", text: "Precios y condiciones claras, reseñas verificadas, tiempos estimados y avances visibles." },
+            { label: "Prioridades e inquietudes", text: "El silencio, los retrasos y los costos poco claros dificultan confiar en el proceso." },
+            { label: "Contexto de decisión", text: "Los portafolios dispersos, las listas de espera y las recomendaciones obligan a comparar manualmente." },
+            { label: "Gestión actual", text: "Comparan estilo, precio y reputación, envían referencias y preguntan por revisiones." },
+            { label: "Factores de confianza", text: "Precios y condiciones claras, tiempos estimados, muestras relevantes y avances visibles." },
           ],
         },
       ],
     },
     value: {
       label: "Propuesta de valor",
-      heading: "De mensajes dispersos a una comisión que todos pueden seguir.",
-      description: "Furrify reúne la información, los acuerdos y el progreso de cada comisión en un espacio compartido, sin sacar al creador del trabajo.",
+      heading: "De mensajes dispersos a un encargo que todos pueden seguir.",
+      description: "Buscamos centralizar el ciclo completo de contratación. Furrify proporciona infraestructura tecnológica para facilitar los encargos; no fabrica productos ni sustituye a los creadores.",
       pillars: [
-        { number: "01", title: "Descubrir con confianza", text: "Compara portafolios, estilos, precios, disponibilidad y reputación verificada en un solo lugar." },
-        { number: "02", title: "Acordar antes de pagar", text: "Valida las referencias y deja claros el alcance, materiales, revisiones, tiempos, condiciones y etapas de pago." },
-        { number: "03", title: "Seguir sin fricción", text: "Mantén mensajes, referencias, avances, pagos y decisiones unidos al proyecto." },
+        { number: "01", title: "Descubrir con confianza", text: "Planeamos reunir portafolios, estilos, disponibilidad e información de contratación para facilitar la elección de un creador." },
+        { number: "02", title: "Definir, cotizar y acordar", text: "El objetivo es aclarar el alcance, los materiales, las revisiones, los tiempos, las condiciones y las etapas de pago antes de iniciar." },
+        { number: "03", title: "Pagar, seguir y completar", text: "Buscamos mantener mensajes, referencias, avances, pagos y decisiones vinculados a cada encargo hasta su entrega." },
       ],
-      promiseLabel: "Promesa central",
-      promise: "Más certeza para compradores. Más control para creadores. Mejores comisiones para ambos.",
+      promiseLabel: "Nuestro objetivo",
+      promise: "Más claridad para los clientes. Más control para los creadores. Mejores encargos para ambos.",
+    },
+    business: {
+      label: "Modelo comercial previsto",
+      heading: "Condiciones claras. Creadores con el control.",
+      description: "Estamos validando un modelo basado en transacciones para sostener la plataforma y apoyar a quienes crean.",
+      terms: [
+        "Consulta y descubrimiento gratuitos para compradores.",
+        "Comisión inicial propuesta del 5% por transacciones realizadas a través de la plataforma.",
+        "Los creadores mantienen el control de sus precios, condiciones y trabajo.",
+        "Procesamiento mediante proveedores externos de pago.",
+      ],
+      status: "Modelo en validación. Las transacciones y el cobro de comisiones todavía no están habilitados.",
     },
     ai: {
-      label: "Flujos asistidos por IA",
+      label: "Flujos previstos con asistencia de IA",
       headingFirst: "Menos gestión.",
       headingSecond: "Más creación.",
-      description:
-        "Estamos explorando formas responsables y prácticas de usar IA para apoyar el proceso de comisión, no para reemplazar a las personas que crean.",
-      features: [
-        "Estructuración de requisitos",
-        "Resumen de conversaciones",
-        "Incorporación de creadores",
-        "Atención al cliente",
-        "Automatización de flujos",
-      ],
-      planned: "Planeado",
+      description: "Exploramos asistencia de IA para reducir el trabajo administrativo: organizar requisitos, resumir conversaciones y apoyar tareas rutinarias. Su propósito no es generar ilustraciones, sustituir artistas ni apropiarse de su trabajo.",
+      features: ["Estructuración de requisitos", "Resumen de conversaciones", "Orientación para incorporar creadores", "Asistencia en atención al cliente", "Automatización de tareas administrativas"],
+      planned: "Previsto",
     },
     closing: {
-      eyebrow: "Un mejor hogar para el trabajo creativo",
-      heading: "Furrify está tomando forma.",
-      description:
-        "Actualmente estamos validando la idea y desarrollando la primera versión de la plataforma.",
+      eyebrow: "Nuestra primera comunidad creativa",
+      heading: "Construyamos el futuro de los encargos creativos.",
+      description: "Estamos formando nuestra primera comunidad de artistas, makers y creadores de cosplay interesados en participar en las primeras etapas de Furrify.",
+      launch: "Furrify está en desarrollo activo y contempla actividades de promoción en comunidades digitales y eventos durante 2027.",
+      status: "Próximamente compartiremos cómo participar.",
     },
-    footerStatus: "Desarrollo inicial",
+    footerStatus: "En desarrollo activo",
   },
   pt: {
     languageLabel: "Escolher idioma",
+    a11y: {
+      navigation: "Navegação principal",
+      home: "Início da Furrify",
+      backToTop: "Voltar ao início",
+      skipToContent: "Pular para o conteúdo",
+    },
+    seo: {
+      title: "Furrify | Criadores independentes e encomendas criativas",
+      description: "Marketplace em desenvolvimento para encomendas furry, cosplay e arte digital. A Furrify busca reunir descoberta, acordos, pagamentos e acompanhamento em um só lugar.",
+      keywords: ["marketplace criativo", "fursuits", "cosplay", "arte digital", "encomendas criativas", "criadores independentes"],
+    },
     nav: {
       creators: "Criadores",
       clients: "Clientes",
-      research: "Entrevistas",
+      research: "Descobertas",
       value: "Proposta",
-      status: "MVP em desenvolvimento",
+      status: "Em desenvolvimento",
     },
     hero: {
-      eyebrow: "Fundada em 2026 · Startup em estágio inicial · MVP em desenvolvimento",
-      beforeHighlight: "O marketplace feito para ",
-      highlight: "criadores furry",
+      eyebrow: "Startup em estágio inicial · Em desenvolvimento ativo",
+      beforeHighlight: "O marketplace para ",
+      highlight: "criadores independentes",
       afterHighlight: " e seus clientes.",
-      description:
-        "Encontre artistas e fabricantes de fursuits, organize comissões e mantenha comunicação, detalhes e progresso em um só lugar.",
-      cta: "Em breve",
+      description: "Descubra artistas, fabricantes de fursuits e criadores de cosplay. Organize encomendas, combine as condições e mantenha a comunicação, os pagamentos e o progresso em um só lugar.",
+      cta: "Conheça a comunidade",
       whyLink: "Por que Furrify",
     },
     workflow: {
-      label: "Fluxo planejado",
-      steps: ["Descobrir", "Definir", "Colaborar", "Concluir"],
+      label: "Ciclo de contratação previsto",
+      steps: ["Descobrir", "Definir", "Orçar", "Combinar", "Pagar", "Acompanhar", "Concluir"],
+    },
+    markets: {
+      label: "Criação sob encomenda",
+      categories: [
+        { title: "Furry", text: "Fursuits, trajes parciais e acessórios personalizados." },
+        { title: "Cosplay", text: "Figurinos, adereços e peças personalizadas." },
+        { title: "Arte digital", text: "Ilustrações, designs de personagens e fichas de referência." },
+      ],
     },
     creators: {
       label: "Para criadores",
-      heading: "Facilite a descoberta do seu trabalho e a gestão das suas comissões.",
-      benefits: [
-        "Apresente seu trabalho",
-        "Gerencie pedidos de comissão",
-        "Organize os detalhes do projeto",
-        "Construa confiança com clientes",
-      ],
+      heading: "Queremos facilitar a descoberta do seu trabalho e a gestão das suas encomendas.",
+      benefits: ["Mostre seu trabalho", "Gerencie pedidos de encomenda", "Mantenha os detalhes organizados", "Construa confiança com seus clientes"],
     },
     clients: {
       label: "Para clientes",
-      heading: "Encontre o criador ideal e acompanhe de perto cada etapa do trabalho.",
-      benefits: [
-        "Encontre criadores",
-        "Compare portfólios",
-        "Estruture pedidos de comissão",
-        "Acompanhe o progresso do projeto",
-      ],
+      heading: "Um caminho mais claro para encontrar o criador ideal e acompanhar cada etapa do trabalho.",
+      benefits: ["Descubra criadores", "Compare portfólios", "Estruture pedidos de encomenda", "Acompanhe o progresso do projeto"],
     },
     why: {
       label: "Por que Furrify",
-      problem:
-        "Hoje, os fluxos de comissão estão fragmentados entre redes sociais, aplicativos de mensagens e plataformas de pagamento.",
-      proposal:
-        "A Furrify está sendo criada para reunir descoberta, portfólios, pedidos, comunicação, acompanhamento, pagamentos e histórico.",
+      problem: "Hoje, o processo de uma encomenda está fragmentado entre redes sociais, aplicativos de mensagens e plataformas de pagamento.",
+      proposal: "A Furrify está sendo criada para reunir descoberta, portfólios, pedidos, comunicação, acompanhamento, pagamentos e histórico.",
     },
     research: {
-      label: "Pesquisa com usuários",
-      heading: "Oito conversas. Um processo fragmentado.",
-      description: "Conversamos com makers e compradores experientes para entender como descobrem, combinam, pagam e acompanham uma comissão.",
-      totalLabel: "entrevistas",
-      makersLabel: "makers",
-      buyersLabel: "compradores",
-      interviews: [
-        { role: "Maker 01", context: "2 anos fazendo fursuits", channel: "Facebook · Instagram · X", insight: "Precisa de um catálogo único e simples com trabalhos, materiais, regras e exemplos." },
-        { role: "Maker 02", context: "8–9 anos de experiência", channel: "Facebook · convenções · indicações", insight: "Pagamentos atrasados afetam a operação diária e o acesso a equipamentos profissionais." },
-        { role: "Maker 03", context: "Em atividade desde 2013", channel: "Facebook · Instagram · X", insight: "O trabalho internacional torna essenciais a comunicação, a logística e o histórico de pagamentos." },
-        { role: "Maker 04", context: "12 anos fazendo fursuits", channel: "Boca a boca · Instagram · Facebook", insight: "Referências geradas por IA costumam ser inconsistentes; coordenar vários trajes, custos extras e pagamentos exige clareza." },
-        { role: "Comprador 01", context: "Compra principalmente arte", channel: "X · Discord · Facebook", insight: "Quer prazos, regras de revisão, forma de pagamento e posição na fila antes de pagar." },
-        { role: "Comprador 02", context: "Furhead, roupas e colecionáveis", channel: "Grupos · Telegram · indicações", insight: "Busca avaliações verificadas, pacotes claros e condições sem custos surpresa." },
-        { role: "Comprador 03", context: "Compra arte por comissão", channel: "Facebook", insight: "Valoriza contato direto, comunicação constante e clareza sobre custos de correções." },
-        { role: "Comprador 04", context: "Arte digital, YCHs e figuras custom", channel: "Facebook · Instagram", insight: "Prefere pagamentos parciais após experiências ruins e quer atualizações visíveis." },
+      label: "Descobertas das entrevistas",
+      heading: "O que descobrimos por meio das entrevistas.",
+      description: "Estas descobertas qualitativas orientam o desenvolvimento da plataforma. Elas revelam dificuldades para descobrir, combinar e gerenciar encomendas criativas.",
+      findings: [
+        { title: "Informações e portfólios dispersos", text: "Trabalhos, disponibilidade e detalhes de contratação ficam espalhados entre redes sociais e conversas, dificultando a comparação de opções." },
+        { title: "Dificuldade para definir preços, materiais e condições", text: "Escopo, materiais, revisões e custos adicionais precisam ser esclarecidos antes do início do trabalho." },
+        { title: "Problemas de comunicação e acompanhamento", text: "Mensagens dispersas e a falta de atualizações visíveis dificultam acompanhar decisões e estimativas de entrega." },
+        { title: "Pagamentos atrasados e incerteza", text: "Atrasos nos pagamentos afetam o planejamento dos criadores. Etapas de pagamento pouco claras também geram incerteza para os clientes." },
+        { title: "Necessidade de construir confiança", text: "Exemplos de trabalhos, reputação e acordos claros ajudam a decidir com quem trabalhar e o que esperar da encomenda." },
+        { title: "Carga administrativa para os criadores", text: "Responder dúvidas, organizar pedidos e coordenar pagamentos e atualizações reduz o tempo disponível para criar." },
       ],
     },
     empathy: {
-      label: "Mapa de empatia",
-      heading: "Dois lados da mesma comissão.",
-      description: "As entrevistas revelam pressões diferentes, mas uma necessidade compartilhada: clareza e confiança.",
+      label: "Entender os dois lados",
+      heading: "Dois lados da mesma encomenda.",
+      description: "Uma visão compartilhada das prioridades, pressões e necessidades de criadores e clientes, com base nas entrevistas.",
       personas: [
-        { name: "Maker ou ateliê experiente", summary: "Quer proteger tempo, renda e confiança do cliente enquanto entrega qualidade.", items: [
-          { label: "Pensa e sente", text: "A renda varia; atrasos e mal-entendidos colocam o negócio em risco." },
-          { label: "Vê e ouve", text: "Redes sociais, indicações, clientes internacionais e referências de IA inconsistentes." },
-          { label: "Diz e faz", text: "Publica em vários canais, explica o processo e resolve a logística manualmente." },
-          { label: "Precisa", text: "Catálogo claro, planejamento da produção, opções de pagamento e histórico de conversas." },
-        ]},
-        { name: "Comprador experiente", summary: "Quer o estilo certo e um preço justo sem perder visibilidade ou tranquilidade.", items: [
-          { label: "Pensa e sente", text: "A comunicação pode causar ansiedade; silêncio e atrasos desgastam a confiança." },
-          { label: "Vê e ouve", text: "Portfólios dispersos, ofertas, filas, recomendações e relatos de experiências ruins." },
-          { label: "Diz e faz", text: "Compara estilo, preço e reputação, envia referências e pergunta sobre revisões." },
-          { label: "Precisa", text: "Preços e condições claros, avaliações verificadas, prazos e progresso visível." },
-        ]},
+        {
+          name: "Criadores",
+          summary: "Proteger seu tempo, sua renda e a confiança do cliente enquanto entregam um trabalho de qualidade.",
+          items: [
+            { label: "Prioridades e pressões", text: "Renda variável, pagamentos atrasados e mal-entendidos dificultam o planejamento." },
+            { label: "Contexto de trabalho", text: "A descoberta acontece em redes sociais e indicações, com informações e pedidos espalhados por vários canais." },
+            { label: "Gestão atual", text: "Compartilham portfólios, explicam condições e coordenam cada encomenda manualmente." },
+            { label: "Necessidades do negócio", text: "Portfólio claro, planejamento de produção, etapas de pagamento e histórico de conversas." },
+          ],
+        },
+        {
+          name: "Clientes",
+          summary: "Encontrar o estilo certo e um preço justo, com clareza do primeiro contato até a entrega.",
+          items: [
+            { label: "Prioridades e preocupações", text: "Silêncio, atrasos e custos pouco claros dificultam a confiança no processo." },
+            { label: "Contexto de decisão", text: "Portfólios dispersos, listas de espera e indicações tornam a comparação uma tarefa manual." },
+            { label: "Gestão atual", text: "Comparam estilo, preço e reputação, enviam referências e perguntam sobre revisões." },
+            { label: "Fatores de confiança", text: "Preços e condições claros, prazos estimados, exemplos relevantes e progresso visível." },
+          ],
+        },
       ],
     },
     value: {
       label: "Proposta de valor",
-      heading: "De mensagens dispersas a uma comissão que todos podem acompanhar.",
-      description: "A Furrify reúne informações, acordos e progresso em um espaço compartilhado, sem tirar o criador do trabalho.",
+      heading: "De mensagens dispersas a uma encomenda que todos podem acompanhar.",
+      description: "Queremos centralizar todo o ciclo de contratação. A Furrify oferece infraestrutura tecnológica para facilitar encomendas; não fabrica produtos nem substitui os criadores.",
       pillars: [
-        { number: "01", title: "Descobrir com confiança", text: "Compare portfólios, estilos, preços, disponibilidade e reputação verificada." },
-        { number: "02", title: "Combinar antes de pagar", text: "Valide as referências e deixe claros escopo, materiais, revisões, prazos, condições e etapas de pagamento." },
-        { number: "03", title: "Acompanhar sem atrito", text: "Mantenha mensagens, referências, atualizações, pagamentos e decisões junto ao projeto." },
+        { number: "01", title: "Descobrir com confiança", text: "Planejamos reunir portfólios, estilos, disponibilidade e informações de contratação para facilitar a escolha de um criador." },
+        { number: "02", title: "Definir, orçar e combinar", text: "O objetivo é esclarecer escopo, materiais, revisões, prazos, condições e etapas de pagamento antes de começar." },
+        { number: "03", title: "Pagar, acompanhar e concluir", text: "Queremos manter mensagens, referências, atualizações, pagamentos e decisões vinculados a cada encomenda até a entrega." },
       ],
-      promiseLabel: "Promessa central",
-      promise: "Mais certeza para compradores. Mais controle para criadores. Melhores comissões para ambos.",
+      promiseLabel: "Nosso objetivo",
+      promise: "Mais clareza para clientes. Mais controle para criadores. Encomendas melhores para ambos.",
+    },
+    business: {
+      label: "Modelo comercial previsto",
+      heading: "Condições claras. Criadores no controle.",
+      description: "Estamos validando um modelo baseado em transações para sustentar a plataforma e apoiar quem cria.",
+      terms: [
+        "Consulta e descoberta gratuitas para compradores.",
+        "Comissão inicial proposta de 5% sobre transações realizadas pela plataforma.",
+        "Os criadores mantêm o controle dos seus preços, condições e trabalho.",
+        "Processamento por provedores externos de pagamento.",
+      ],
+      status: "Modelo em validação. As transações e a cobrança de comissões ainda não estão habilitadas.",
     },
     ai: {
-      label: "Fluxos assistidos por IA",
+      label: "Fluxos previstos com assistência de IA",
       headingFirst: "Menos gestão.",
       headingSecond: "Mais criação.",
-      description:
-        "Estamos explorando formas responsáveis e práticas de usar IA para apoiar o processo de comissão, sem substituir as pessoas por trás do trabalho.",
-      features: [
-        "Estruturação de requisitos",
-        "Resumo de conversas",
-        "Integração de criadores",
-        "Suporte ao cliente",
-        "Automação de fluxos",
-      ],
-      planned: "Planejado",
+      description: "Exploramos a assistência de IA para reduzir o trabalho administrativo: organizar requisitos, resumir conversas e apoiar tarefas rotineiras. Seu propósito não é gerar ilustrações, substituir artistas nem se apropriar do trabalho deles.",
+      features: ["Estruturação de requisitos", "Resumo de conversas", "Orientação para a entrada de criadores", "Assistência no atendimento ao cliente", "Automação de tarefas administrativas"],
+      planned: "Previsto",
     },
     closing: {
-      eyebrow: "Um lugar melhor para o trabalho criativo",
-      heading: "A Furrify está tomando forma.",
-      description:
-        "Estamos validando a ideia e desenvolvendo a primeira versão da plataforma.",
+      eyebrow: "Nossa primeira comunidade criativa",
+      heading: "Vamos construir o futuro das encomendas criativas.",
+      description: "Estamos formando nossa primeira comunidade de artistas, makers e criadores de cosplay interessados em participar das primeiras etapas da Furrify.",
+      launch: "A Furrify está em desenvolvimento ativo e planeja atividades de divulgação em comunidades digitais e eventos durante 2027.",
+      status: "Em breve, compartilharemos como participar.",
     },
-    footerStatus: "Desenvolvimento inicial",
+    footerStatus: "Em desenvolvimento ativo",
   },
   ja: {
     languageLabel: "言語を選択",
+    a11y: {
+      navigation: "メインナビゲーション",
+      home: "Furrifyのホーム",
+      backToTop: "ページの先頭へ",
+      skipToContent: "本文へ移動",
+    },
+    seo: {
+      title: "Furrify | 個人クリエイターとオーダーメイド制作",
+      description: "ファーリー、コスプレ、デジタルアートの制作依頼を支える、開発中のマーケットプレイス。クリエイター探しから合意、支払い、進捗確認までを一か所にまとめることを目指しています。",
+      keywords: ["クリエイターマーケットプレイス", "ファースーツ", "コスプレ", "デジタルアート", "制作依頼", "個人クリエイター"],
+    },
     nav: {
-      creators: "クリエイター",
-      clients: "クライアント",
-      research: "インタビュー",
+      creators: "クリエイターへ",
+      clients: "依頼者へ",
+      research: "インタビューの知見",
       value: "提供価値",
-      status: "MVP開発中",
+      status: "開発中",
     },
     hero: {
-      eyebrow: "2026年創業 · アーリーステージ・スタートアップ · MVP開発中",
+      eyebrow: "立ち上げ段階のスタートアップ · 開発進行中",
       beforeHighlight: "",
-      highlight: "ファーリークリエイター",
-      afterHighlight: "とクライアントのためのマーケットプレイス。",
-      description:
-        "アーティストやファースーツ制作者を見つけ、コミッションを整理し、やり取りやプロジェクトの詳細、進捗を一か所で管理できます。",
-      cta: "近日公開",
-      whyLink: "Furrifyをつくる理由",
+      highlight: "個人クリエイター",
+      afterHighlight: "と依頼者をつなぐマーケットプレイス。",
+      description: "アーティスト、ファースーツ製作者、コスプレ衣装・小道具のクリエイターを見つける。依頼内容や条件を整理し、連絡、支払い、進捗を一か所で管理することを目指しています。",
+      cta: "コミュニティについて",
+      whyLink: "Furrifyが目指すもの",
     },
     workflow: {
-      label: "予定している流れ",
-      steps: ["見つける", "依頼する", "制作する", "完了する"],
+      label: "構想中の依頼フロー",
+      steps: ["見つける", "内容を決める", "見積もる", "合意する", "支払う", "進捗を確認する", "完了する"],
+    },
+    markets: {
+      label: "オーダーメイドのクリエイティブ制作",
+      categories: [
+        { title: "ファーリー", text: "ファースーツ、部分着ぐるみ、オーダーメイドのアクセサリー。" },
+        { title: "コスプレ", text: "衣装、小道具、オーダーメイドのパーツ。" },
+        { title: "デジタルアート", text: "イラスト、キャラクターデザイン、設定資料。" },
+      ],
     },
     creators: {
-      label: "クリエイター向け",
-      heading: "作品をもっと見つけやすく。コミッション管理をもっとスムーズに。",
-      benefits: [
-        "作品を紹介",
-        "コミッション依頼を管理",
-        "プロジェクト情報を整理",
-        "クライアントとの信頼を築く",
-      ],
+      label: "クリエイターへ",
+      heading: "作品を見つけてもらいやすく、依頼を管理しやすい環境を目指して。",
+      benefits: ["作品を紹介する", "制作依頼を管理する", "案件の詳細を整理する", "依頼者との信頼を築く"],
     },
     clients: {
-      label: "クライアント向け",
-      heading: "ぴったりのクリエイターを見つけ、制作のすべての段階を見守れます。",
-      benefits: [
-        "クリエイターを探す",
-        "ポートフォリオを比較",
-        "コミッション依頼を整理",
-        "プロジェクトの進捗を確認",
-      ],
+      label: "依頼者へ",
+      heading: "自分に合うクリエイターを見つけ、制作の各段階を安心して見守るために。",
+      benefits: ["クリエイターを探す", "ポートフォリオを比較する", "依頼内容を整理する", "制作の進捗を確認する"],
     },
     why: {
-      label: "Furrifyをつくる理由",
-      problem:
-        "現在のコミッション制作は、SNS、メッセージアプリ、決済サービスなど、複数の場所に分散しています。",
-      proposal:
-        "Furrifyは、クリエイター探し、ポートフォリオ、依頼、連絡、進捗管理、支払い、履歴を一か所にまとめるために開発されています。",
+      label: "Furrifyが目指すもの",
+      problem: "現在、制作依頼のやり取りはSNS、メッセージアプリ、決済サービスに分散しています。",
+      proposal: "Furrifyは、クリエイター探し、作品紹介、依頼、連絡、進捗確認、支払い、案件履歴を一か所にまとめるために開発を進めています。",
     },
     research: {
-      label: "ユーザーリサーチ",
-      heading: "8つの対話から見えた、分散した制作プロセス。",
-      description: "メイカーと購入経験者へのインタビューを通じて、依頼の発見・合意・支払い・納品までを調査しました。",
-      totalLabel: "インタビュー",
-      makersLabel: "メイカー",
-      buyersLabel: "購入者",
-      interviews: [
-        { role: "メイカー 01", context: "ファースーツ制作歴2年", channel: "Facebook · Instagram · X", insight: "作品、素材、規約、実例を一つにまとめたシンプルなカタログを必要としている。" },
-        { role: "メイカー 02", context: "制作歴8〜9年", channel: "Facebook · イベント · 紹介", insight: "支払いの遅れは日々の運営や専門機材への投資に影響する。" },
-        { role: "メイカー 03", context: "2013年から活動", channel: "Facebook · Instagram · X", insight: "海外案件では連絡、物流、支払い履歴の管理が不可欠。" },
-        { role: "メイカー 04", context: "ファースーツ制作歴12年", channel: "口コミ · Instagram · Facebook", insight: "AI生成の資料は一貫性に欠けやすく、複数の制作、追加費用、支払い方法の明確な管理が必要。" },
-        { role: "購入者 01", context: "主にアートを依頼", channel: "X · Discord · Facebook", insight: "支払い前に納期、修正条件、支払い方法、待ち順を知りたい。" },
-        { role: "購入者 02", context: "ファーヘッド、衣類、グッズ", channel: "グループ · Telegram · 紹介", insight: "確認済みレビュー、明確なプラン、追加費用のない条件を重視する。" },
-        { role: "購入者 03", context: "コミッションアートを購入", channel: "Facebook", insight: "直接連絡でき、継続的な進捗連絡と修正費用が明確であることを重視。" },
-        { role: "購入者 04", context: "デジタルアート、YCH、カスタムフィギュア", channel: "Facebook · Instagram", insight: "過去の経験から分割払いと、見える進捗更新を求めている。" },
+      label: "インタビューから得た知見",
+      heading: "インタビューを通じて見えてきたこと。",
+      description: "インタビューから得た定性的な知見を、開発の指針としています。制作の依頼先を探し、条件を合意し、案件を進めるうえでの課題を整理しました。",
+      findings: [
+        { title: "情報と作品紹介の分散", text: "作品、受付状況、依頼条件がSNSや会話に散らばっており、比較しにくい状況があります。" },
+        { title: "価格・素材・条件を決める難しさ", text: "制作範囲、素材、修正回数、追加料金を、着手前に明確にする必要があります。" },
+        { title: "連絡と進捗確認の課題", text: "メッセージの分散や進捗共有の不足により、決定事項や納期の目安を把握しにくくなっています。" },
+        { title: "支払いの遅れと不確実さ", text: "支払いの遅れはクリエイターの計画に影響します。支払いの段階が不明確だと、依頼者にも不安が生じます。" },
+        { title: "信頼を築く必要性", text: "制作実績、評判、明確な合意内容は、依頼先を選び、完成までの見通しを立てるための判断材料になります。" },
+        { title: "クリエイターの事務負担", text: "問い合わせへの回答、依頼の整理、支払いや進捗共有の調整に、創作のための時間が使われています。" },
       ],
     },
     empathy: {
-      label: "共感マップ",
-      heading: "同じコミッションを見つめる二つの立場。",
-      description: "抱える負担は異なっても、双方が求めるのは明確さと信頼です。",
+      label: "双方の立場を理解する",
+      heading: "一つの依頼、二つの立場。",
+      description: "インタビューをもとに、クリエイターと依頼者それぞれの優先事項、負担、必要な支援を整理しました。",
       personas: [
-        { name: "経験のあるメイカー／スタジオ", summary: "品質を守りながら、時間、収入、顧客からの信頼も守りたい。", items: [
-          { label: "考え・感じる", text: "収入は不安定で、支払い遅延や認識違いが事業のリスクになる。" },
-          { label: "見聞きする", text: "SNS、紹介、海外顧客、一貫性のないAI生成資料。" },
-          { label: "言動", text: "複数の場所で発信し、工程を説明し、物流を手作業で調整する。" },
-          { label: "必要なもの", text: "明確なカタログ、制作計画、支払い方法、会話履歴。" },
-        ]},
-        { name: "購入経験のあるクライアント", summary: "好みのスタイルと適正価格を選び、安心して完成を待ちたい。", items: [
-          { label: "考え・感じる", text: "連絡には不安が伴い、沈黙や遅延は信頼を急速に損なう。" },
-          { label: "見聞きする", text: "点在する作品、価格、待ち順、口コミ、悪い体験談。" },
-          { label: "言動", text: "作風、価格、評判を比較し、資料を送り、修正について確認する。" },
-          { label: "必要なもの", text: "明確な価格と条件、確認済みレビュー、納期目安、見える進捗。" },
-        ]},
+        {
+          name: "クリエイター",
+          summary: "質の高い作品を届けながら、時間、収入、依頼者からの信頼を守りたい。",
+          items: [
+            { label: "優先事項と負担", text: "不安定な収入、支払いの遅れ、認識のずれが、計画を難しくしています。" },
+            { label: "仕事を取り巻く環境", text: "SNSや紹介を通じて依頼につながる一方で、情報や依頼が複数の場所に分散しています。" },
+            { label: "現在の進め方", text: "作品を紹介し、条件を説明し、案件ごとの調整を手作業で行っています。" },
+            { label: "事業に必要な支援", text: "わかりやすい作品紹介、制作計画、段階ごとの支払い、会話履歴の保存。" },
+          ],
+        },
+        {
+          name: "依頼者",
+          summary: "好みの作風と納得できる価格を選び、最初の相談から完成まで見通しを持ちたい。",
+          items: [
+            { label: "優先事項と不安", text: "連絡の途絶、遅延、不明瞭な費用は、依頼を安心して進める妨げになります。" },
+            { label: "選ぶときの状況", text: "点在する作品紹介、受付待ちの情報、口コミを、自分で集めて比較しています。" },
+            { label: "現在の進め方", text: "作風、価格、評判を比較し、参考資料を送り、修正の条件を確認しています。" },
+            { label: "安心につながる情報", text: "明確な価格と条件、納期の目安、依頼に近い制作実績、目に見える進捗。" },
+          ],
+        },
       ],
     },
     value: {
       label: "提供価値",
       heading: "散らばったメッセージを、誰もが追える制作プロセスへ。",
-      description: "Furrifyは依頼の情報、合意、進捗を一つの共有スペースにまとめ、クリエイター主体の制作を支えます。",
+      description: "依頼から完了までの流れを一か所にまとめることを目指しています。Furrifyは制作依頼を支える技術基盤であり、商品の製造やクリエイターの代わりとなる制作は行いません。",
       pillars: [
-        { number: "01", title: "安心して見つける", text: "作品、作風、価格、受付状況、確認済みの評判を一か所で比較。" },
-        { number: "02", title: "支払い前に合意する", text: "資料を確認し、範囲、素材、修正、納期、条件、支払い段階を明確に。" },
-        { number: "03", title: "負担なく追跡する", text: "会話、資料、進捗、支払い、決定事項をプロジェクトに集約。" },
+        { number: "01", title: "安心して見つける", text: "作品、作風、受付状況、依頼条件をまとめ、クリエイターを選びやすくする仕組みを計画しています。" },
+        { number: "02", title: "内容・見積もり・合意", text: "着手前に、制作範囲、素材、修正、納期、条件、支払いの段階を明確にすることを目指しています。" },
+        { number: "03", title: "支払い・進捗・完了", text: "完成まで、会話、参考資料、進捗、支払い、決定事項を各案件に紐づけて管理できる環境を目指しています。" },
       ],
-      promiseLabel: "中心となる約束",
-      promise: "購入者に確かな安心を。クリエイターに確かな管理を。双方により良いコミッションを。",
+      promiseLabel: "私たちの目標",
+      promise: "依頼者には、より明確な見通しを。クリエイターには、より大きな裁量を。双方に、より良い制作依頼の体験を。",
+    },
+    business: {
+      label: "検証中のビジネスモデル",
+      heading: "条件を明確に。主導権はクリエイターに。",
+      description: "プラットフォームの運営と創作活動を支えるため、取引に応じた手数料モデルを検証しています。",
+      terms: [
+        "依頼者による閲覧やクリエイター探しは無料。",
+        "プラットフォーム上の取引に対する初期手数料として5%を提案。",
+        "価格、条件、制作の主導権はクリエイターが維持。",
+        "決済処理には外部の決済サービスを利用する予定。",
+      ],
+      status: "ビジネスモデルは検証中です。取引機能と手数料の徴収は、まだ開始していません。",
     },
     ai: {
-      label: "AIアシスト機能",
+      label: "計画中のAI事務支援",
       headingFirst: "管理を減らし、",
       headingSecond: "創作をもっと。",
-      description:
-        "クリエイターに代わるのではなく、コミッション制作を支えるための、責任ある実用的なAI活用を検討しています。",
-      features: [
-        "依頼要件の整理",
-        "プロジェクト会話の要約",
-        "クリエイター登録のサポート",
-        "カスタマーサポート",
-        "ワークフローの自動化",
-      ],
+      description: "要件の整理、会話の要約、日常的な事務作業の補助など、管理負担を減らすためのAI活用を検討しています。イラストの生成、アーティストの代替、作品の無断利用を目的とするものではありません。",
+      features: ["依頼要件の整理", "案件ごとの会話の要約", "参加するクリエイターへの案内", "カスタマーサポートの補助", "事務作業の自動化"],
       planned: "計画中",
     },
     closing: {
-      eyebrow: "クリエイティブな仕事に、より良い居場所を",
-      heading: "Furrifyは、形になり始めています。",
-      description:
-        "現在、アイデアの検証とプラットフォーム初期版の開発を進めています。",
+      eyebrow: "最初のクリエイターコミュニティへ",
+      heading: "制作依頼の未来を、一緒につくろう。",
+      description: "Furrifyの初期段階から関わりたいアーティスト、メイカー、コスプレクリエイターとともに、最初のコミュニティづくりを進めています。",
+      launch: "Furrifyは現在開発を進めており、2027年にはオンラインコミュニティやイベントでのプロモーション活動を計画しています。",
+      status: "参加方法は、準備が整い次第お知らせします。",
     },
-    footerStatus: "初期開発段階",
+    footerStatus: "開発進行中",
   },
 };
 

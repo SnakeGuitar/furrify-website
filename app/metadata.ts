@@ -1,37 +1,40 @@
 import type { Metadata } from "next";
-import type { Locale } from "./i18n";
+import { translations, type Locale } from "./i18n";
 
-const description =
-  "Marketplace for furry artists, fursuit makers and their clients.";
-const openGraphDescription =
-  "The marketplace built for furry creators and their clients.";
+const openGraphLocales: Record<Locale, string> = {
+  en: "en_US",
+  es: "es_MX",
+  pt: "pt_BR",
+  ja: "ja_JP",
+};
 
 export function createMetadata(locale: Locale): Metadata {
+  const { title, description, keywords } = translations[locale].seo;
+  const path = locale === "en" ? "/" : `/${locale}`;
   return {
-    title: "Furrify",
+    title,
     description,
     applicationName: "Furrify",
-    keywords: [
-      "furry marketplace",
-      "furry artists",
-      "fursuit makers",
-      "art commissions",
-      "creator marketplace",
-    ],
+    keywords,
     icons: { icon: "/favicon.svg" },
     openGraph: {
-      title: "Furrify",
-      description: openGraphDescription,
+      title,
+      description,
       siteName: "Furrify",
       type: "website",
+      locale: openGraphLocales[locale],
+      alternateLocale: Object.entries(openGraphLocales)
+        .filter(([language]) => language !== locale)
+        .map(([, value]) => value),
     },
     alternates: {
-      canonical: locale === "en" ? "/" : `/${locale}`,
+      canonical: path,
       languages: {
         en: "/",
         es: "/es",
         pt: "/pt",
         ja: "/ja",
+        "x-default": "/",
       },
     },
   };
