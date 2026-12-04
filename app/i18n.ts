@@ -40,15 +40,7 @@ export type Translation = {
     promiseLabel: string;
     promise: string;
   };
-  business: { label: string; heading: string; description: string; terms: string[]; status: string };
-  ai: {
-    label: string;
-    headingFirst: string;
-    headingSecond: string;
-    description: string;
-    features: string[];
-    planned: string;
-  };
+  benefits: { label: string; heading: string; description: string; items: string[] };
   closing: { eyebrow: string; heading: string; description: string; launch: string; status: string };
   footerStatus: string;
 };
@@ -80,7 +72,7 @@ export const translations: Record<Locale, Translation> = {
       highlight: "independent creators",
       afterHighlight: " and their clients.",
       description: "Discover artists, fursuit makers and cosplay creators. Organize commissions, agree on terms, and keep communication, payments and progress in one place.",
-      cta: "Meet the community",
+      cta: "Explore the next launch",
       whyLink: "Why Furrify",
     },
     workflow: {
@@ -113,7 +105,7 @@ export const translations: Record<Locale, Translation> = {
     research: {
       label: "Insights from interviews",
       heading: "What we have learned through interviews.",
-      description: "These qualitative findings guide the platform's development. They highlight challenges in discovering, agreeing on and managing creative commissions.",
+      description: "The interviews helped us understand what gets in the way of a good commission: finding the right creator, agreeing on terms and keeping work on track.",
       findings: [
         { title: "Scattered information and portfolios", text: "Work samples, availability and commission details are spread across social networks and conversations, making comparison difficult." },
         { title: "Unclear prices, materials and terms", text: "Scope, materials, revisions and additional costs need to be clarified before work begins." },
@@ -162,32 +154,23 @@ export const translations: Record<Locale, Translation> = {
       promiseLabel: "Our goal",
       promise: "More clarity for clients. More control for creators. Better commissions for both.",
     },
-    business: {
-      label: "Proposed business model",
-      heading: "Clear terms. Creators in control.",
-      description: "We are validating a transaction-based model to support the platform and the people who create.",
-      terms: [
-        "Free browsing and discovery for buyers.",
-        "A proposed initial commission of 5% on transactions made through the platform.",
-        "Creators retain control over their prices, terms and work.",
-        "Payment processing through external payment providers.",
+    benefits: {
+      label: "For buyers and creators",
+      heading: "More clarity to commission. More time to create.",
+      description: "We are building Furrify around a simple goal: clearer commissions for buyers and more independence for creators.",
+      items: [
+        "For buyers: choosing creators whose style and experience fit the idea.",
+        "For buyers: understanding the terms and timelines from the start.",
+        "For creators: keeping control of prices, terms and creative decisions.",
+        "For creators: spending more time creating and less time on admin.",
       ],
-      status: "Model under validation. Transactions and fees are not yet enabled.",
-    },
-    ai: {
-      label: "Planned AI-assisted workflows",
-      headingFirst: "Less admin.",
-      headingSecond: "More creating.",
-      description: "We are exploring AI assistance to reduce administrative work: organizing requirements, summarizing conversations and helping with routine tasks. Its purpose is not to generate illustrations, replace artists or appropriate their work.",
-      features: ["Structuring commission requirements", "Summarizing project conversations", "Guidance for creators joining the platform", "Customer support assistance", "Administrative workflow automation"],
-      planned: "Planned",
     },
     closing: {
-      eyebrow: "Our first creative community",
-      heading: "Let's build the future of creative commissions.",
-      description: "We are bringing together our first community of artists, makers and cosplay creators interested in helping shape Furrify from the start.",
-      launch: "Furrify is in active development. We are planning promotional activities in digital communities and at events during 2027.",
-      status: "We will share how to participate soon.",
+      eyebrow: "Our next launch",
+      heading: "Be part of Furrify's next launch.",
+      description: "Artists, makers, cosplay creators and buyers: help shape Furrify from the start. Your experience matters.",
+      launch: "In 2027, we plan to introduce Furrify in digital communities and at events where creators and clients connect.",
+      status: "We will announce how to take part here.",
     },
     footerStatus: "In active development",
   },
@@ -217,7 +200,7 @@ export const translations: Record<Locale, Translation> = {
       highlight: "creadores independientes",
       afterHighlight: " y sus clientes.",
       description: "Descubre artistas, fabricantes de fursuits y creadores de cosplay. Organiza encargos, acuerda condiciones y mantén la comunicación, los pagos y el progreso en un solo lugar.",
-      cta: "Conoce la comunidad",
+      cta: "Conoce el próximo lanzamiento",
       whyLink: "Por qué Furrify",
     },
     workflow: {
@@ -250,7 +233,7 @@ export const translations: Record<Locale, Translation> = {
     research: {
       label: "Hallazgos de las entrevistas",
       heading: "Lo que hemos descubierto a través de las entrevistas.",
-      description: "Estos hallazgos cualitativos orientan el desarrollo de la plataforma. Reflejan dificultades al descubrir, acordar y gestionar encargos creativos.",
+      description: "Las entrevistas nos ayudaron a entender qué complica un buen encargo: encontrar al creador adecuado, acordar condiciones y mantener el trabajo en marcha.",
       findings: [
         { title: "Información y portafolios dispersos", text: "Los trabajos, la disponibilidad y los detalles de contratación se reparten entre redes sociales y conversaciones, lo que dificulta comparar opciones." },
         { title: "Dificultad para definir precios, materiales y condiciones", text: "El alcance, los materiales, las revisiones y los costos adicionales necesitan aclararse antes de iniciar el trabajo." },
@@ -299,32 +282,23 @@ export const translations: Record<Locale, Translation> = {
       promiseLabel: "Nuestro objetivo",
       promise: "Más claridad para los clientes. Más control para los creadores. Mejores encargos para ambos.",
     },
-    business: {
-      label: "Modelo comercial previsto",
-      heading: "Condiciones claras. Creadores con el control.",
-      description: "Estamos validando un modelo basado en transacciones para sostener la plataforma y apoyar a quienes crean.",
-      terms: [
-        "Consulta y descubrimiento gratuitos para compradores.",
-        "Comisión inicial propuesta del 5% por transacciones realizadas a través de la plataforma.",
-        "Los creadores mantienen el control de sus precios, condiciones y trabajo.",
-        "Procesamiento mediante proveedores externos de pago.",
+    benefits: {
+      label: "Para compradores y creadores",
+      heading: "Más claridad para encargar. Más tiempo para crear.",
+      description: "Estamos construyendo Furrify con un objetivo sencillo: encargos más claros para quienes compran y más autonomía para quienes crean.",
+      items: [
+        "Para compradores: elegir creadores cuyo estilo y experiencia encajen con su idea.",
+        "Para compradores: tener claras las condiciones y los tiempos desde el principio.",
+        "Para creadores: mantener el control de sus precios, condiciones y decisiones creativas.",
+        "Para creadores: dedicar más tiempo a crear y menos a la gestión.",
       ],
-      status: "Modelo en validación. Las transacciones y el cobro de comisiones todavía no están habilitados.",
-    },
-    ai: {
-      label: "Flujos previstos con asistencia de IA",
-      headingFirst: "Menos gestión.",
-      headingSecond: "Más creación.",
-      description: "Exploramos asistencia de IA para reducir el trabajo administrativo: organizar requisitos, resumir conversaciones y apoyar tareas rutinarias. Su propósito no es generar ilustraciones, sustituir artistas ni apropiarse de su trabajo.",
-      features: ["Estructuración de requisitos", "Resumen de conversaciones", "Orientación para incorporar creadores", "Asistencia en atención al cliente", "Automatización de tareas administrativas"],
-      planned: "Previsto",
     },
     closing: {
-      eyebrow: "Nuestra primera comunidad creativa",
-      heading: "Construyamos el futuro de los encargos creativos.",
-      description: "Estamos formando nuestra primera comunidad de artistas, makers y creadores de cosplay interesados en participar en las primeras etapas de Furrify.",
-      launch: "Furrify está en desarrollo activo y contempla actividades de promoción en comunidades digitales y eventos durante 2027.",
-      status: "Próximamente compartiremos cómo participar.",
+      eyebrow: "El próximo lanzamiento",
+      heading: "Sé parte del próximo lanzamiento de Furrify.",
+      description: "Artistas, makers, creadores de cosplay y compradores: ayúdennos a dar forma a Furrify desde el inicio. Su experiencia cuenta.",
+      launch: "En 2027 queremos acercar Furrify a las comunidades digitales y a los eventos donde se encuentran creadores y clientes.",
+      status: "Aquí anunciaremos la convocatoria para participar.",
     },
     footerStatus: "En desarrollo activo",
   },
@@ -354,7 +328,7 @@ export const translations: Record<Locale, Translation> = {
       highlight: "criadores independentes",
       afterHighlight: " e seus clientes.",
       description: "Descubra artistas, fabricantes de fursuits e criadores de cosplay. Organize encomendas, combine as condições e mantenha a comunicação, os pagamentos e o progresso em um só lugar.",
-      cta: "Conheça a comunidade",
+      cta: "Conheça o próximo lançamento",
       whyLink: "Por que Furrify",
     },
     workflow: {
@@ -387,7 +361,7 @@ export const translations: Record<Locale, Translation> = {
     research: {
       label: "Descobertas das entrevistas",
       heading: "O que descobrimos por meio das entrevistas.",
-      description: "Estas descobertas qualitativas orientam o desenvolvimento da plataforma. Elas revelam dificuldades para descobrir, combinar e gerenciar encomendas criativas.",
+      description: "As entrevistas nos ajudaram a entender o que dificulta uma boa encomenda: encontrar o criador certo, combinar as condições e acompanhar o trabalho.",
       findings: [
         { title: "Informações e portfólios dispersos", text: "Trabalhos, disponibilidade e detalhes de contratação ficam espalhados entre redes sociais e conversas, dificultando a comparação de opções." },
         { title: "Dificuldade para definir preços, materiais e condições", text: "Escopo, materiais, revisões e custos adicionais precisam ser esclarecidos antes do início do trabalho." },
@@ -436,32 +410,23 @@ export const translations: Record<Locale, Translation> = {
       promiseLabel: "Nosso objetivo",
       promise: "Mais clareza para clientes. Mais controle para criadores. Encomendas melhores para ambos.",
     },
-    business: {
-      label: "Modelo comercial previsto",
-      heading: "Condições claras. Criadores no controle.",
-      description: "Estamos validando um modelo baseado em transações para sustentar a plataforma e apoiar quem cria.",
-      terms: [
-        "Consulta e descoberta gratuitas para compradores.",
-        "Comissão inicial proposta de 5% sobre transações realizadas pela plataforma.",
-        "Os criadores mantêm o controle dos seus preços, condições e trabalho.",
-        "Processamento por provedores externos de pagamento.",
+    benefits: {
+      label: "Para compradores e criadores",
+      heading: "Mais clareza para encomendar. Mais tempo para criar.",
+      description: "Estamos construindo a Furrify com um objetivo simples: encomendas mais claras para quem compra e mais autonomia para quem cria.",
+      items: [
+        "Para compradores: escolher criadores cujo estilo e experiência combinem com a ideia.",
+        "Para compradores: entender as condições e os prazos desde o início.",
+        "Para criadores: manter o controle dos preços, condições e decisões criativas.",
+        "Para criadores: dedicar mais tempo à criação e menos à gestão.",
       ],
-      status: "Modelo em validação. As transações e a cobrança de comissões ainda não estão habilitadas.",
-    },
-    ai: {
-      label: "Fluxos previstos com assistência de IA",
-      headingFirst: "Menos gestão.",
-      headingSecond: "Mais criação.",
-      description: "Exploramos a assistência de IA para reduzir o trabalho administrativo: organizar requisitos, resumir conversas e apoiar tarefas rotineiras. Seu propósito não é gerar ilustrações, substituir artistas nem se apropriar do trabalho deles.",
-      features: ["Estruturação de requisitos", "Resumo de conversas", "Orientação para a entrada de criadores", "Assistência no atendimento ao cliente", "Automação de tarefas administrativas"],
-      planned: "Previsto",
     },
     closing: {
-      eyebrow: "Nossa primeira comunidade criativa",
-      heading: "Vamos construir o futuro das encomendas criativas.",
-      description: "Estamos formando nossa primeira comunidade de artistas, makers e criadores de cosplay interessados em participar das primeiras etapas da Furrify.",
-      launch: "A Furrify está em desenvolvimento ativo e planeja atividades de divulgação em comunidades digitais e eventos durante 2027.",
-      status: "Em breve, compartilharemos como participar.",
+      eyebrow: "Nosso próximo lançamento",
+      heading: "Faça parte do próximo lançamento da Furrify.",
+      description: "Artistas, makers, criadores de cosplay e compradores: ajudem a dar forma à Furrify desde o início. A experiência de vocês conta.",
+      launch: "Em 2027, queremos apresentar a Furrify em comunidades digitais e eventos que aproximam criadores e clientes.",
+      status: "Anunciaremos aqui como participar.",
     },
     footerStatus: "Em desenvolvimento ativo",
   },
@@ -491,7 +456,7 @@ export const translations: Record<Locale, Translation> = {
       highlight: "個人クリエイター",
       afterHighlight: "と依頼者をつなぐマーケットプレイス。",
       description: "アーティスト、ファースーツ製作者、コスプレ衣装・小道具のクリエイターを見つける。依頼内容や条件を整理し、連絡、支払い、進捗を一か所で管理することを目指しています。",
-      cta: "コミュニティについて",
+      cta: "ローンチへの参加について",
       whyLink: "Furrifyが目指すもの",
     },
     workflow: {
@@ -524,7 +489,7 @@ export const translations: Record<Locale, Translation> = {
     research: {
       label: "インタビューから得た知見",
       heading: "インタビューを通じて見えてきたこと。",
-      description: "インタビューから得た定性的な知見を、開発の指針としています。制作の依頼先を探し、条件を合意し、案件を進めるうえでの課題を整理しました。",
+      description: "インタビューから見えてきたのは、依頼先を探し、条件をすり合わせ、完成までやり取りを続ける中での困りごとです。",
       findings: [
         { title: "情報と作品紹介の分散", text: "作品、受付状況、依頼条件がSNSや会話に散らばっており、比較しにくい状況があります。" },
         { title: "価格・素材・条件を決める難しさ", text: "制作範囲、素材、修正回数、追加料金を、着手前に明確にする必要があります。" },
@@ -573,32 +538,23 @@ export const translations: Record<Locale, Translation> = {
       promiseLabel: "私たちの目標",
       promise: "依頼者には、より明確な見通しを。クリエイターには、より大きな裁量を。双方に、より良い制作依頼の体験を。",
     },
-    business: {
-      label: "検証中のビジネスモデル",
-      heading: "条件を明確に。主導権はクリエイターに。",
-      description: "プラットフォームの運営と創作活動を支えるため、取引に応じた手数料モデルを検証しています。",
-      terms: [
-        "依頼者による閲覧やクリエイター探しは無料。",
-        "プラットフォーム上の取引に対する初期手数料として5%を提案。",
-        "価格、条件、制作の主導権はクリエイターが維持。",
-        "決済処理には外部の決済サービスを利用する予定。",
+    benefits: {
+      label: "依頼者とクリエイターのために",
+      heading: "依頼には、わかりやすさを。創作には、ゆとりを。",
+      description: "Furrifyが目指すのは、依頼者が見通しを持って依頼でき、クリエイターが自分の裁量で制作に向き合える環境です。",
+      items: [
+        "依頼者には、イメージに合う作風や経験を持つクリエイターを選べること。",
+        "依頼者には、最初から条件や納期の目安がわかること。",
+        "クリエイターには、価格、条件、制作方針を自分で決められること。",
+        "クリエイターには、事務の負担を減らし、創作に向き合う時間を増やせること。",
       ],
-      status: "ビジネスモデルは検証中です。取引機能と手数料の徴収は、まだ開始していません。",
-    },
-    ai: {
-      label: "計画中のAI事務支援",
-      headingFirst: "管理を減らし、",
-      headingSecond: "創作をもっと。",
-      description: "要件の整理、会話の要約、日常的な事務作業の補助など、管理負担を減らすためのAI活用を検討しています。イラストの生成、アーティストの代替、作品の無断利用を目的とするものではありません。",
-      features: ["依頼要件の整理", "案件ごとの会話の要約", "参加するクリエイターへの案内", "カスタマーサポートの補助", "事務作業の自動化"],
-      planned: "計画中",
     },
     closing: {
-      eyebrow: "最初のクリエイターコミュニティへ",
-      heading: "制作依頼の未来を、一緒につくろう。",
-      description: "Furrifyの初期段階から関わりたいアーティスト、メイカー、コスプレクリエイターとともに、最初のコミュニティづくりを進めています。",
-      launch: "Furrifyは現在開発を進めており、2027年にはオンラインコミュニティやイベントでのプロモーション活動を計画しています。",
-      status: "参加方法は、準備が整い次第お知らせします。",
+      eyebrow: "次のローンチに向けて",
+      heading: "Furrifyのローンチに、一緒に参加しませんか。",
+      description: "アーティスト、メイカー、コスプレクリエイター、そして依頼者の皆さん。皆さんの経験を、Furrifyの立ち上げに生かしてください。",
+      launch: "2027年には、クリエイターと依頼者が集うオンラインコミュニティやイベントで、Furrifyを紹介していく予定です。",
+      status: "参加のご案内は、このページでお知らせします。",
     },
     footerStatus: "開発進行中",
   },

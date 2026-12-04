@@ -241,36 +241,17 @@ export function LandingPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section className="ai-section business-section shell" id="business" aria-labelledby="business-heading">
-          <div className="ai-heading">
-            <div className="section-label"><p>{t.business.label}</p></div>
-            <h2 id="business-heading">{t.business.heading}</h2>
-            <p>{t.business.description}</p>
-            <p className="business-status">{t.business.status}</p>
+        <section className="benefits-section shell" id="benefits" aria-labelledby="benefits-heading">
+          <div className="benefits-heading">
+            <div className="section-label"><p>{t.benefits.label}</p></div>
+            <h2 id="benefits-heading">{t.benefits.heading}</h2>
+            <p>{t.benefits.description}</p>
           </div>
-          <ul className="ai-list business-list">
-            {t.business.terms.map((term) => (
-              <li key={term}>
+          <ul className="benefits-list">
+            {t.benefits.items.map((benefit) => (
+              <li key={benefit}>
                 <span aria-hidden="true">+</span>
-                <p>{term}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="ai-section shell">
-          <div className="ai-heading">
-            <div className="section-label"><span>07</span><p>{t.ai.label}</p></div>
-            <h2>{t.ai.headingFirst}<br />{t.ai.headingSecond}</h2>
-            <p>{t.ai.description}</p>
-          </div>
-
-          <ul className="ai-list">
-            {t.ai.features.map((feature, index) => (
-              <li key={feature}>
-                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <p>{feature}</p>
-                <span className="planned">{t.ai.planned}</span>
+                <p>{benefit}</p>
               </li>
             ))}
           </ul>
